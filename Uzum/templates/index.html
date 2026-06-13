@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>Postlar</title>
+</head>
+<body>
+
+    <div>
+        {% for post in posts %}
+            <div>
+                <h3>{{ post.title }}</h3>
+                <p>{{ post.content }}</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if has_more %}
+        <a href="?limit={{ next_limit }}">
+            <button>Load More</button>
+        </a>
+    {% endif %}
+
+</body>
+</html>

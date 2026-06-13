@@ -1,0 +1,26 @@
+{% if not htmx %}
+<!DOCTYPE html>
+<html>
+<head>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+<div id="post-container">
+{% endif %}
+
+{% for post in page.object_list %}
+<div>
+    <h3>{{ post.title }}</h3>
+    <p>{{ post.content }}</p>
+</div>
+{% endfor %}
+
+{% if page.has_next %}
+<button class="w-[740px] h-[60px] text-black bg-[#D0D3D9] rounded-[10px] font-bold text-xl ml-[600px]" hx-get="{% url 'post_list' %}?page={{ page.next_page_number }}" hx-target="#post-container" hx-swap="beforeend" hx-on::after-request="this.remove()">
+    Yana koʻrsatish 10
+</button>
+{% endif %}
+</div>
+</body>
+</html>
